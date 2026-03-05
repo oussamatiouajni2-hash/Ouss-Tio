@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعلم العربية — Apprendre l'Arabe</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel+Decorative:wght@700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080810;
+  --bg2: #0d0d1a;
+  --panel: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.07);
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --gold-dim: rgba(201,168,76,0.15);
+  --orange: #e07020;
+  --orange-light: #ffaa44;
+  --orange-dim: rgba(224,112,32,0.15);
+  --green: #3a8c5c;
+  --green-light: #5dba80;
+  --text: #ede8e0;
+  --text-soft: #8a8070;
+  --text-mid: #b0a898;
+  --moon-bg: linear-gradient(135deg, #0a0a1a, #10102a);
+  --sun-bg: linear-gradient(135deg, #180c00, #221000);
+  --radius: 14px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── ANIMATED BG ─── */
+.bg-orbs {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.06;
+  animation: drift 20s ease-in-out infinite;
+}
+.orb1 { width:500px; height:500px; background: var(--gold); top:-100px; left:-100px; animation-delay:0s; }
+.orb2 { width:400px; height:400px; background: var(--orange); bottom:-50px; right:-50px; animation-delay:-7s; }
+.orb3 { width:300px; height:300px; background: #4466aa; top:40%; left:40%; animation-delay:-14s; }
+
+@keyframes drift {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(40px,-30px) scale(1.05); }
+  66% { transform: translate(-20px,40px) scale(0.95); }
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 50;
+  background: rgba(8,8,16,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: var(--gold-light);
+  text-shadow: 0 0 20px rgba(201,168,76,0.4);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex; gap: 4px;
+}
+
+.nav-btn {
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--text); background: var(--panel); }
+.nav-btn.active { color: var(--gold-light); background: var(--gold-dim); }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 120px 24px 80px;
+  text-align: center;
+  position: relative; z-index: 1;
+  max-width: 800px; margin: 0 auto;
+}
+
+.hero-arabic {
+  font-family: 'Amiri', serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--gold-light);
+  text-shadow: 0 0 60px rgba(201,168,76,0.3), 0 0 120px rgba(201,168,76,0.1);
+  direction: rtl;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,100% { text-shadow: 0 0 40px rgba(201,168,76,0.3); }
+  50% { text-shadow: 0 0 80px rgba(201,168,76,0.6), 0 0 120px rgba(201,168,76,0.2); }
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+  letter-spacing: 4px;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero-desc {
+  color: var(--text-mid);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 480px;
+  margin: 0 auto 40px;
+}
+
+.hero-pills {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+
+.pill {
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s;
+  border: 1.5px solid;
+}
+
+.pill-gold { border-color: var(--gold); color: var(--gold-light); background: var(--gold-dim); }
+.pill-orange { border-color: var(--orange); color: var(--orange-light); background: var(--orange-dim); }
+.pill-green { border-color: var(--green); color: var(--green-light); background: rgba(58,140,92,0.12); }
+.pill:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+/* ─── PROGRESS BAR ─── */
+.progress-section {
+  max-width: 900px; margin: 0 auto 60px;
+  padding: 0 24px;
+  position: relative; z-index: 1;
+}
+
+.progress-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  display: flex; gap: 24px; flex-wrap: wrap;
+  align-items: center;
+}
+
+.prog-item { flex: 1; min-width: 120px; }
+.prog-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-soft); margin-bottom: 8px; }
+.prog-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
+.prog-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+.prog-fill.gold { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+.prog-fill.orange { background: linear-gradient(90deg, var(--orange), var(--orange-light)); }
+.prog-fill.green { background: linear-gradient(90deg, var(--green), var(--green-light)); }
+.prog-num { font-size: 0.8rem; color: var(--text-mid); }
+
+/* ─── PAGES ─── */
+.page { display: none; position: relative; z-index: 1; }
+.page.active { display: block; animation: fadeUp 0.4s ease; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.page-inner {
+  max-width: 960px; margin: 0 auto;
+  padding: 20px 24px 80px;
+}
+
+.page-header {
+  margin-bottom: 40px;
+}
+
+.page-header h2 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.page-header p { color: var(--text-soft); font-size: 0.95rem; line-height: 1.7; }
+
+/* ─── ALPHABET PAGE ─── */
+.alphabet-filter {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+}
+
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+.filter-btn.on { border-color: var(--gold); color: var(--gold-light); background: var(--gold-dim); }
+
+.alpha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.alpha-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+
+.alpha-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+
+.alpha-card.is-moon::after { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.alpha-card.is-sun::after { background: linear-gradient(90deg, transparent, var(--orange), transparent); }
+
+.alpha-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.15); }
+.alpha-card:hover::after { opacity: 1; }
+.alpha-card.is-moon:hover { border-color: rgba(201,168,76,0.4); box-shadow: 0 8px 30px rgba(201,168,76,0.1); }
+.alpha-card.is-sun:hover { border-color: rgba(224,112,32,0.4); box-shadow: 0 8px 30px rgba(224,112,32,0.1); }
+
+.alpha-learned { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--green-light); display: none; }
+.alpha-card.learned .alpha-learned { display: block; }
+
+.alpha-letter {
+  font-family: 'Amiri', serif;
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.alpha-card.is-moon .alpha-letter { color: var(--gold-light); }
+.alpha-card.is-sun .alpha-letter { color: var(--orange-light); }
+
+.alpha-name { font-size: 0.78rem; font-weight: 700; color: var(--text-mid); margin-bottom: 4px; letter-spacing: 0.5px; }
+.alpha-translit { font-size: 0.72rem; font-style: italic; color: var(--text-soft); margin-bottom: 8px; }
+
+.alpha-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge-moon { background: var(--gold-dim); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.3); }
+.badge-sun { background: var(--orange-dim); color: var(--orange-light); border: 1px solid rgba(224,112,32,0.3); }
+
+.alpha-forms {
+  margin-top: 10px;
+  display: flex; gap: 6px; justify-content: center;
+}
+
+.form-item {
+  text-align: center;
+}
+.form-arabic { font-family: 'Amiri', serif; font-size: 1.3rem; }
+.alpha-card.is-moon .form-arabic { color: rgba(201,168,76,0.7); }
+.alpha-card.is-sun .form-arabic { color: rgba(224,112,32,0.7); }
+.form-label { font-size: 0.55rem; color: var(--text-soft); text-transform: uppercase; }
+
+/* ─── LUNAR/SOLAR PAGE ─── */
+.ls-tabs {
+  display: flex; gap: 8px; margin-bottom: 32px;
+}
+
+.ls-tab {
+  flex: 1; max-width: 200px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: var(--panel);
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  transition: all 0.2s;
+  text-align: center;
+}
+.ls-tab:hover { color: var(--text); }
+.ls-tab.moon-on { border-color: var(--gold); color: var(--gold-light); background: var(--gold-dim); }
+.ls-tab.sun-on { border-color: var(--orange); color: var(--orange-light); background: var(--orange-dim); }
+
+.ls-explain {
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 28px;
+  border: 1px solid;
+}
+.ls-explain.moon { background: var(--moon-bg); border-color: rgba(201,168,76,0.25); }
+.ls-explain.sun { background: var(--sun-bg); border-color: rgba(224,112,32,0.25); }
+
+.ls-explain h3 { font-size: 1.1rem; font-weight: 900; margin-bottom: 10px; }
+.ls-explain.moon h3 { color: var(--gold-light); }
+.ls-explain.sun h3 { color: var(--orange-light); }
+.ls-explain p { color: var(--text-soft); line-height: 1.8; font-size: 0.92rem; }
+
+.ls-demos { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+
+.ls-demo {
+  flex: 1; min-width: 160px;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.moon .ls-demo { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.15); }
+.sun .ls-demo { background: rgba(224,112,32,0.06); border: 1px solid rgba(224,112,32,0.15); }
+
+.ls-demo-arabic { font-family: 'Amiri', serif; font-size: 2.2rem; direction: rtl; margin-bottom: 4px; }
+.moon .ls-demo-arabic { color: var(--gold-light); }
+.sun .ls-demo-arabic { color: var(--orange-light); }
+.ls-demo-tr { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+.moon .ls-demo-tr { color: var(--gold); }
+.sun .ls-demo-tr { color: var(--orange); }
+.ls-demo-fr { font-size: 0.75rem; color: var(--text-soft); }
+
+.ls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.ls-card {
+  border-radius: var(--radius);
+  padding: 16px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s;
+  border: 1.5px solid;
+}
+
+.ls-card.moon-card { background: rgba(10,10,26,0.8); border-color: rgba(201,168,76,0.15); }
+.ls-card.sun-card { background: rgba(24,12,0,0.8); border-color: rgba(224,112,32,0.15); }
+.ls-card.moon-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(201,168,76,0.15); }
+.ls-card.sun-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(224,112,32,0.15); }
+
+.ls-card-letter { font-family: 'Amiri', serif; font-size: 2.2rem; line-height: 1; margin-bottom: 4px; }
+.moon-card .ls-card-letter { color: var(--gold-light); }
+.sun-card .ls-card-letter { color: var(--orange-light); }
+.ls-card-name { font-size: 0.72rem; color: var(--text-soft); font-weight: 700; margin-bottom: 6px; }
+.ls-card-ex { font-family: 'Amiri', serif; font-size: 0.95rem; direction: rtl; margin-bottom: 2px; }
+.moon-card .ls-card-ex { color: rgba(201,168,76,0.75); }
+.sun-card .ls-card-ex { color: rgba(224,112,32,0.75); }
+.ls-card-tr { font-size: 0.65rem; color: var(--text-soft); font-style: italic; }
+
+/* ─── QUIZ PAGE ─── */
+.quiz-header-stats {
+  display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;
+}
+
+.stat-box {
+  flex: 1; min-width: 100px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-num { font-size: 2.2rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.stat-num.c { color: var(--green-light); }
+.stat-num.w { color: #e05050; }
+.stat-num.t { color: var(--text-mid); }
+.stat-num.p { color: var(--gold-light); }
+.stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-soft); }
+
+.quiz-modes {
+  display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap;
+}
+
+.mode-btn {
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: var(--panel);
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  font-family: 'Lato', sans-serif;
+}
+.mode-btn:hover { color: var(--text); }
+.mode-btn.on { border-color: var(--gold); color: var(--gold-light); background: var(--gold-dim); }
+
+.quiz-area {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.q-prompt { font-size: 0.85rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; }
+
+.q-display {
+  font-family: 'Amiri', serif;
+  direction: rtl;
+  margin-bottom: 8px;
+}
+
+.q-display.letter-mode { font-size: 6rem; color: var(--text); line-height: 1; }
+.q-display.word-mode { font-size: 3rem; color: var(--text); }
+
+.q-hint { font-size: 0.85rem; color: var(--text-soft); font-style: italic; margin-bottom: 28px; }
+
+.q-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.q-btn {
+  padding: 16px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  line-height: 1.4;
+}
+
+.q-btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); transform: translateY(-1px); }
+.q-btn.right { background: rgba(58,140,92,0.2); border-color: var(--green); color: var(--green-light); }
+.q-btn.wrong { background: rgba(200,60,60,0.15); border-color: #c04040; color: #ff8080; }
+.q-btn:disabled { cursor: default; }
+
+.q-feedback {
+  min-height: 52px;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  transition: all 0.3s;
+}
+.q-feedback.right { background: rgba(58,140,92,0.1); color: var(--green-light); border: 1px solid rgba(58,140,92,0.3); }
+.q-feedback.wrong { background: rgba(200,60,60,0.1); color: #ff9090; border: 1px solid rgba(200,60,60,0.3); }
+
+.q-next {
+  display: none;
+  padding: 12px 40px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #1a1000;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.q-next.show { display: inline-block; }
+.q-next:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  border-radius: 22px;
+  padding: 40px 36px;
+  max-width: 440px; width: 100%;
+  text-align: center;
+  transform: scale(0.9) translateY(10px);
+  transition: transform 0.3s;
+  position: relative;
+}
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+.modal.moon-m { background: linear-gradient(135deg, #0a0a1e, #12122e); border: 1.5px solid rgba(201,168,76,0.35); box-shadow: 0 24px 80px rgba(201,168,76,0.12); }
+.modal.sun-m { background: linear-gradient(135deg, #1a0e00, #261200); border: 1.5px solid rgba(224,112,32,0.35); box-shadow: 0 24px 80px rgba(224,112,32,0.12); }
+
+.modal-letter { font-family: 'Amiri', serif; font-size: 5.5rem; line-height: 1; margin-bottom: 6px; }
+.moon-m .modal-letter { color: var(--gold-light); text-shadow: 0 0 40px rgba(201,168,76,0.5); }
+.sun-m .modal-letter { color: var(--orange-light); text-shadow: 0 0 40px rgba(224,112,32,0.5); }
+
+.modal-name { font-size: 1.3rem; font-weight: 900; margin-bottom: 6px; }
+.moon-m .modal-name { color: var(--gold); }
+.sun-m .modal-name { color: var(--orange); }
+
+.modal-translit { font-size: 1rem; font-style: italic; color: var(--text-soft); margin-bottom: 20px; }
+
+.modal-rule {
+  border-radius: 12px; padding: 16px; margin-bottom: 20px;
+  font-size: 0.88rem; line-height: 1.75; color: var(--text-mid);
+}
+.moon-m .modal-rule { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.18); }
+.sun-m .modal-rule { background: rgba(224,112,32,0.06); border: 1px solid rgba(224,112,32,0.18); }
+
+.modal-forms {
+  display: flex; gap: 16px; justify-content: center; margin-bottom: 20px;
+}
+
+.modal-form-item { text-align: center; }
+.modal-form-arabic { font-family: 'Amiri', serif; font-size: 2.2rem; }
+.moon-m .modal-form-arabic { color: var(--gold-light); }
+.sun-m .modal-form-arabic { color: var(--orange-light); }
+.modal-form-label { font-size: 0.65rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.modal-example {
+  margin-bottom: 20px;
+}
+.modal-ex-arabic { font-family: 'Amiri', serif; font-size: 2rem; direction: rtl; margin-bottom: 4px; }
+.moon-m .modal-ex-arabic { color: var(--gold-light); }
+.sun-m .modal-ex-arabic { color: var(--orange-light); }
+.modal-ex-tr { font-size: 0.95rem; font-style: italic; color: var(--text-soft); margin-bottom: 2px; }
+.modal-ex-fr { font-size: 0.82rem; color: rgba(255,255,255,0.3); }
+
+.modal-actions { display: flex; gap: 10px; justify-content: center; }
+
+.modal-close {
+  padding: 10px 28px; border-radius: 50px;
+  font-family: 'Lato', sans-serif; font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+}
+.moon-m .modal-close { background: var(--gold-dim); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.35); }
+.sun-m .modal-close { background: var(--orange-dim); color: var(--orange-light); border: 1px solid rgba(224,112,32,0.35); }
+.modal-close:hover { opacity: 0.8; transform: scale(1.05); }
+
+.modal-learn-btn {
+  padding: 10px 28px; border-radius: 50px;
+  font-family: 'Lato', sans-serif; font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; border: none;
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  color: #001a00;
+}
+.modal-learn-btn:hover { transform: scale(1.05); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  .nav-links { gap: 2px; }
+  .nav-btn { padding: 6px 10px; font-size: 0.75rem; }
+  .alpha-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .q-choices { grid-template-columns: 1fr; }
+  .modal { padding: 28px 20px; }
+  .quiz-area { padding: 28px 20px; }
+}
+
+/* ─── DIVIDER ─── */
+.divider {
+  height: 1px; background: var(--border);
+  margin: 32px 0;
+}
+
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">تعلّم</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="goPage('home')">Accueil</button>
+    <button class="nav-btn" onclick="goPage('alphabet')">Alphabet</button>
+    <button class="nav-btn" onclick="goPage('ls')">☀️🌙</button>
+    <button class="nav-btn" onclick="goPage('quiz')">Quiz</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-arabic">تعلّم العربية</div>
+    <div class="hero-title">Mon espace d'apprentissage arabe</div>
+    <p class="hero-desc">Maîtrise l'alphabet, les lettres lunaires et solaires, et teste tes connaissances avec des quiz interactifs.</p>
+    <div class="hero-pills">
+      <button class="pill pill-gold" onclick="goPage('alphabet')">📖 L'alphabet complet</button>
+      <button class="pill pill-orange" onclick="goPage('ls')">🌙☀️ Lunaires & Solaires</button>
+      <button class="pill pill-green" onclick="goPage('quiz')">🎯 Commencer le quiz</button>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="section-title">Ma progression</div>
+    <div class="progress-card">
+      <div class="prog-item">
+        <div class="prog-label">Alphabet appris</div>
+        <div class="prog-bar"><div class="prog-fill gold" id="prog-alpha" style="width:0%"></div></div>
+        <div class="prog-num"><span id="prog-alpha-num">0</span> / 28 lettres</div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label">Quiz réussis</div>
+        <div class="prog-bar"><div class="prog-fill orange" id="prog-quiz" style="width:0%"></div></div>
+        <div class="prog-num"><span id="prog-quiz-num">0</span> bonnes réponses</div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label">Précision globale</div>
+        <div class="prog-bar"><div class="prog-fill green" id="prog-acc" style="width:0%"></div></div>
+        <div class="prog-num"><span id="prog-acc-num">0</span>%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALPHABET PAGE -->
+<div class="page" id="page-alphabet">
+  <div class="page-inner">
+    <div class="page-header">
+      <h2 style="color:var(--gold-light)">📖 L'alphabet arabe — الحروف</h2>
+      <p>Les 28 lettres de l'alphabet arabe. Clique sur une lettre pour voir ses formes et sa prononciation. Les lettres <span style="color:var(--gold-light)">dorées</span> sont <strong>lunaires</strong>, les lettres <span style="color:var(--orange-light)">orangées</span> sont <strong>solaires</strong>.</p>
+    </div>
+
+    <div class="alphabet-filter">
+      <button class="filter-btn on" onclick="filterAlpha('all', this)">Toutes</button>
+      <button class="filter-btn" onclick="filterAlpha('moon', this)">🌙 Lunaires</button>
+      <button class="filter-btn" onclick="filterAlpha('sun', this)">☀️ Solaires</button>
+      <button class="filter-btn" onclick="filterAlpha('learned', this)">✅ Apprises</button>
+    </div>
+
+    <div class="alpha-grid" id="alpha-grid"></div>
+  </div>
+</div>
+
+<!-- LUNAR/SOLAR PAGE -->
+<div class="page" id="page-ls">
+  <div class="page-inner">
+    <div class="page-header">
+      <h2 style="color:var(--gold-light)">🌙☀️ Lettres Lunaires & Solaires</h2>
+      <p>La règle fondamentale de l'article <strong>ال</strong> en arabe. Comprendre cette règle change tout à ta prononciation.</p>
+    </div>
+
+    <div class="ls-tabs">
+      <button class="ls-tab moon-on" id="ls-tab-moon" onclick="lsSwitch('moon')">🌙 Lunaires (14)</button>
+      <button class="ls-tab" id="ls-tab-sun" onclick="lsSwitch('sun')">☀️ Solaires (14)</button>
+    </div>
+
+    <div id="ls-moon-content">
+      <div class="ls-explain moon">
+        <h3>🌙 Lettres Lunaires — القمرية</h3>
+        <p>Devant ces lettres, l'article <strong>ال</strong> se prononce <strong>al-</strong> clairement. Le <strong>ل</strong> reste audible, comme la lune bien visible dans le ciel.</p>
+        <div class="ls-demos">
+          <div class="ls-demo">
+            <div class="ls-demo-arabic">الْقَمَر</div>
+            <div class="ls-demo-tr">al-qamar</div>
+            <div class="ls-demo-fr">la lune ← lettre ق lunaire</div>
+          </div>
+          <div class="ls-demo">
+            <div class="ls-demo-arabic">الْكِتَاب</div>
+            <div class="ls-demo-tr">al-kitāb</div>
+            <div class="ls-demo-fr">le livre ← lettre ك lunaire</div>
+          </div>
+          <div class="ls-demo">
+            <div class="ls-demo-arabic">الْبَيْت</div>
+            <div class="ls-demo-tr">al-bayt</div>
+            <div class="ls-demo-fr">la maison ← lettre ب lunaire</div>
+          </div>
+        </div>
+      </div>
+      <div class="ls-grid" id="ls-moon-grid"></div>
+    </div>
+
+    <div id="ls-sun-content" style="display:none">
+      <div class="ls-explain sun">
+        <h3>☀️ Lettres Solaires — الشمسية</h3>
+        <p>Devant ces lettres, le <strong>ل</strong> de <strong>ال</strong> disparaît et la lettre suivante se <strong>double</strong>. Le soleil "absorbe" le ل.</p>
+        <div class="ls-demos">
+          <div class="ls-demo">
+            <div class="ls-demo-arabic">الشَّمْس</div>
+            <div class="ls-demo-tr">ash-shams</div>
+            <div class="ls-demo-fr">le soleil ← ش double</div>
+          </div>
+          <div class="ls-demo">
+            <div class="ls-demo-arabic">النَّوم</div>
+            <div class="ls-demo-tr">an-nawm</div>
+            <div class="ls-demo-fr">le sommeil ← ن double</div>
+          </div>
+          <div class="ls-demo">
+            <div class="ls-demo-arabic">الرَّجُل</div>
+            <div class="ls-demo-tr">ar-rajul</div>
+            <div class="ls-demo-fr">l'homme ← ر double</div>
+          </div>
+        </div>
+      </div>
+      <div class="ls-grid" id="ls-sun-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ PAGE -->
+<div class="page" id="page-quiz">
+  <div class="page-inner">
+    <div class="page-header">
+      <h2 style="color:var(--gold-light)">🎯 Quiz — اختبار</h2>
+      <p>Teste tes connaissances sur les lettres lunaires et solaires. Plusieurs modes disponibles.</p>
+    </div>
+
+    <div class="quiz-header-stats">
+      <div class="stat-box"><div class="stat-num c" id="q-correct">0</div><div class="stat-label">Corrects</div></div>
+      <div class="stat-box"><div class="stat-num w" id="q-wrong">0</div><div class="stat-label">Erreurs</div></div>
+      <div class="stat-box"><div class="stat-num t" id="q-total">0</div><div class="stat-label">Total</div></div>
+      <div class="stat-box"><div class="stat-num p" id="q-pct">—</div><div class="stat-label">Précision</div></div>
+    </div>
+
+    <div class="quiz-modes">
+      <button class="mode-btn on" onclick="setMode('type', this)">Lunaire ou Solaire ?</button>
+      <button class="mode-btn" onclick="setMode('translit', this)">Quelle prononciation ?</button>
+      <button class="mode-btn" onclick="setMode('letter', this)">Quelle lettre ?</button>
+    </div>
+
+    <div class="quiz-area">
+      <div class="q-prompt" id="q-prompt"></div>
+      <div class="q-display" id="q-display"></div>
+      <div class="q-hint" id="q-hint"></div>
+      <div class="q-choices" id="q-choices"></div>
+      <div class="q-feedback" id="q-feedback"></div>
+      <button class="q-next" id="q-next" onclick="nextQ()">Suivant →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner">
+    <div class="modal-letter" id="m-letter"></div>
+    <div class="modal-name" id="m-name"></div>
+    <div class="modal-translit" id="m-translit"></div>
+    <div class="modal-rule" id="m-rule"></div>
+    <div class="modal-forms" id="m-forms"></div>
+    <div class="modal-example">
+      <div class="modal-ex-arabic" id="m-ex-ar"></div>
+      <div class="modal-ex-tr" id="m-ex-tr"></div>
+      <div class="modal-ex-fr" id="m-ex-fr"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-learn-btn" id="m-learn-btn" onclick="markLearned()">✅ Marquer comme apprise</button>
+      <button class="modal-close" onclick="closeModal()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───
+const alphabet = [
+  { letter:'ا', iso:'alif', translit:'a / ā', type:'moon', forms:['ا','ا','ا','ا'], example:'الأب', exTr:'al-ab', exFr:'le père' },
+  { letter:'ب', iso:'bā', translit:'b', type:'moon', forms:['ب','بـ','ـبـ','ـب'], example:'الْبَيْت', exTr:'al-bayt', exFr:'la maison' },
+  { letter:'ت', iso:'tā', translit:'t', type:'sun', forms:['ت','تـ','ـتـ','ـت'], example:'التَّاج', exTr:'at-tāj', exFr:'la couronne' },
+  { letter:'ث', iso:'thā', translit:'th', type:'sun', forms:['ث','ثـ','ـثـ','ـث'], example:'الثَّلج', exTr:'ath-thalj', exFr:'la neige' },
+  { letter:'ج', iso:'jīm', translit:'j', type:'moon', forms:['ج','جـ','ـجـ','ـج'], example:'الجَبَل', exTr:'al-jabal', exFr:'la montagne' },
+  { letter:'ح', iso:'ḥā', translit:'ḥ', type:'moon', forms:['ح','حـ','ـحـ','ـح'], example:'الحَياة', exTr:'al-ḥayāt', exFr:'la vie' },
+  { letter:'خ', iso:'khā', translit:'kh', type:'moon', forms:['خ','خـ','ـخـ','ـخ'], example:'الخُبز', exTr:'al-khubz', exFr:'le pain' },
+  { letter:'د', iso:'dāl', translit:'d', type:'sun', forms:['د','د','ـد','ـد'], example:'الدَّرس', exTr:'ad-dars', exFr:'le cours' },
+  { letter:'ذ', iso:'dhāl', translit:'dh', type:'sun', forms:['ذ','ذ','ـذ','ـذ'], example:'الذَّهَب', exTr:'adh-dhahab', exFr:"l'or" },
+  { letter:'ر', iso:'rā', translit:'r', type:'sun', forms:['ر','ر','ـر','ـر'], example:'الرَّجُل', exTr:'ar-rajul', exFr:"l'homme" },
+  { letter:'ز', iso:'zayn', translit:'z', type:'sun', forms:['ز','ز','ـز','ـز'], example:'الزَّمَن', exTr:'az-zaman', exFr:'le temps' },
+  { letter:'س', iso:'sīn', translit:'s', type:'sun', forms:['س','سـ','ـسـ','ـس'], example:'السَّماء', exTr:'as-samā', exFr:'le ciel' },
+  { letter:'ش', iso:'shīn', translit:'sh', type:'sun', forms:['ش','شـ','ـشـ','ـش'], example:'الشَّمْس', exTr:'ash-shams', exFr:'le soleil' },
+  { letter:'ص', iso:'ṣād', translit:'ṣ', type:'sun', forms:['ص','صـ','ـصـ','ـص'], example:'الصَّبر', exTr:'aṣ-ṣabr', exFr:'la patience' },
+  { letter:'ض', iso:'ḍād', translit:'ḍ', type:'sun', forms:['ض','ضـ','ـضـ','ـض'], example:'الضَّوء', exTr:"aḍ-ḍaw'", exFr:'la lumière' },
+  { letter:'ط', iso:'ṭā', translit:'ṭ', type:'sun', forms:['ط','طـ','ـطـ','ـط'], example:'الطَّريق', exTr:'aṭ-ṭarīq', exFr:'la route' },
+  { letter:'ظ', iso:'ẓā', translit:'ẓ', type:'sun', forms:['ظ','ظـ','ـظـ','ـظ'], example:'الظِّل', exTr:'aẓ-ẓil', exFr:"l'ombre" },
+  { letter:'ع', iso:"'ayn", translit:"'", type:'moon', forms:['ع','عـ','ـعـ','ـع'], example:'الْعَيْن', exTr:"al-'ayn", exFr:"l'œil" },
+  { letter:'غ', iso:'ghayn', translit:'gh', type:'moon', forms:['غ','غـ','ـغـ','ـغ'], example:'الغَيم', exTr:'al-ghaym', exFr:'le nuage' },
+  { letter:'ف', iso:'fā', translit:'f', type:'moon', forms:['ف','فـ','ـفـ','ـف'], example:'الْفَجر', exTr:'al-fajr', exFr:"l'aube" },
+  { letter:'ق', iso:'qāf', translit:'q', type:'moon', forms:['ق','قـ','ـقـ','ـق'], example:'الْقَمَر', exTr:'al-qamar', exFr:'la lune' },
+  { letter:'ك', iso:'kāf', translit:'k', type:'moon', forms:['ك','كـ','ـكـ','ـك'], example:'الكِتَاب', exTr:'al-kitāb', exFr:'le livre' },
+  { letter:'ل', iso:'lām', translit:'l', type:'sun', forms:['ل','لـ','ـلـ','ـل'], example:'اللَّيل', exTr:'al-layl', exFr:'la nuit' },
+  { letter:'م', iso:'mīm', translit:'m', type:'moon', forms:['م','مـ','ـمـ','ـم'], example:'الْمَدرسة', exTr:'al-madrasa', exFr:"l'école" },
+  { letter:'ن', iso:'nūn', translit:'n', type:'sun', forms:['ن','نـ','ـنـ','ـن'], example:'النَّوم', exTr:'an-nawm', exFr:'le sommeil' },
+  { letter:'ه', iso:'hā', translit:'h', type:'moon', forms:['ه','هـ','ـهـ','ـه'], example:'الهَواء', exTr:"al-hawā'", exFr:"l'air" },
+  { letter:'و', iso:'wāw', translit:'w / ū', type:'moon', forms:['و','و','ـو','ـو'], example:'الوَقت', exTr:'al-waqt', exFr:'le temps' },
+  { letter:'ي', iso:'yā', translit:'y / ī', type:'moon', forms:['ي','يـ','ـيـ','ـي'], example:'الْيَوم', exTr:'al-yawm', exFr:'le jour' },
+];
+
+const moonLetters = alphabet.filter(l => l.type === 'moon');
+const sunLetters = alphabet.filter(l => l.type === 'sun');
+
+let learnedSet = new Set(JSON.parse(localStorage.getItem('learned') || '[]'));
+let qCorrect = 0, qWrong = 0, qTotal = 0;
+let currentMode = 'type';
+let currentModalLetter = null;
+
+// ─── PAGES ───
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.getAttribute('onclick').includes(`'${name}'`)) b.classList.add('active');
+  });
+  if (name === 'quiz' && !document.getElementById('q-display').textContent) nextQ();
+  if (name === 'home') updateProgress();
+}
+
+// ─── ALPHABET ───
+function buildAlpha() {
+  const grid = document.getElementById('alpha-grid');
+  alphabet.forEach(l => {
+    const card = document.createElement('div');
+    card.className = `alpha-card is-${l.type} ${learnedSet.has(l.letter) ? 'learned' : ''}`;
+    card.dataset.type = l.type;
+    card.innerHTML = `
+      <div class="alpha-learned"></div>
+      <div class="alpha-letter">${l.letter}</div>
+      <div class="alpha-name">${l.iso}</div>
+      <div class="alpha-translit">${l.translit}</div>
+      <span class="alpha-badge badge-${l.type}">${l.type === 'moon' ? '🌙 Lunaire' : '☀️ Solaire'}</span>
+      <div class="alpha-forms">
+        ${['Isolée','Initiale','Médiane','Finale'].map((pos,i) => `<div class="form-item"><div class="form-arabic">${l.forms[i]}</div><div class="form-label">${pos}</div></div>`).join('')}
+      </div>
+    `;
+    card.onclick = () => openModal(l);
+    grid.appendChild(card);
+  });
+}
+
+function filterAlpha(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.alpha-card').forEach(card => {
+    if (filter === 'all') card.style.display = '';
+    else if (filter === 'moon') card.style.display = card.dataset.type === 'moon' ? '' : 'none';
+    else if (filter === 'sun') card.style.display = card.dataset.type === 'sun' ? '' : 'none';
+    else if (filter === 'learned') card.style.display = card.classList.contains('learned') ? '' : 'none';
+  });
+}
+
+// ─── LUNAR/SOLAR ───
+function buildLS() {
+  const moonGrid = document.getElementById('ls-moon-grid');
+  const sunGrid = document.getElementById('ls-sun-grid');
+
+  moonLetters.forEach(l => {
+    moonGrid.appendChild(makeLSCard(l, 'moon'));
+  });
+  sunLetters.forEach(l => {
+    sunGrid.appendChild(makeLSCard(l, 'sun'));
+  });
+}
+
+function makeLSCard(l, type) {
+  const card = document.createElement('div');
+  card.className = `ls-card ${type}-card`;
+  card.innerHTML = `
+    <div class="ls-card-letter">${l.letter}</div>
+    <div class="ls-card-name">${l.iso}</div>
+    <div class="ls-card-ex">${l.example}</div>
+    <div class="ls-card-tr">${l.exTr}</div>
+  `;
+  card.onclick = () => openModal(l);
+  return card;
+}
+
+function lsSwitch(which) {
+  document.getElementById('ls-moon-content').style.display = which === 'moon' ? '' : 'none';
+  document.getElementById('ls-sun-content').style.display = which === 'sun' ? '' : 'none';
+  document.getElementById('ls-tab-moon').className = `ls-tab ${which === 'moon' ? 'moon-on' : ''}`;
+  document.getElementById('ls-tab-sun').className = `ls-tab ${which === 'sun' ? 'sun-on' : ''}`;
+}
+
+// ─── MODAL ───
+function openModal(l) {
+  currentModalLetter = l;
+  const inner = document.getElementById('modal-inner');
+  inner.className = `modal ${l.type}-m`;
+  document.getElementById('m-letter').textContent = l.letter;
+  document.getElementById('m-name').textContent = l.iso;
+  document.getElementById('m-translit').textContent = `Translittération : ${l.translit}`;
+
+  const isLearned = learnedSet.has(l.letter);
+  const learnBtn = document.getElementById('m-learn-btn');
+  learnBtn.textContent = isLearned ? '✅ Apprise !' : '✅ Marquer comme apprise';
+  learnBtn.style.opacity = isLearned ? '0.5' : '1';
+
+  if (l.type === 'moon') {
+    document.getElementById('m-rule').innerHTML = `🌙 <strong>Lettre LUNAIRE</strong> — l'article ال se prononce <strong>al-</strong> devant cette lettre.<br>Le <strong>ل</strong> est bien audible, comme la lune brillante.`;
+  } else {
+    const prefix = l.exTr.split('-')[0];
+    document.getElementById('m-rule').innerHTML = `☀️ <strong>Lettre SOLAIRE</strong> — le ل de ال disparaît et la lettre <strong>${l.letter}</strong> se double.<br>On dit <strong>${prefix}-</strong> au lieu de al-.`;
+  }
+
+  document.getElementById('m-forms').innerHTML = ['Isolée','Initiale','Médiane','Finale']
+    .map((pos, i) => `<div class="modal-form-item"><div class="modal-form-arabic">${l.forms[i]}</div><div class="modal-form-label">${pos}</div></div>`)
+    .join('');
+
+  document.getElementById('m-ex-ar').textContent = l.example;
+  document.getElementById('m-ex-tr').textContent = l.exTr;
+  document.getElementById('m-ex-fr').textContent = `= ${l.exFr}`;
+
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal') || e.target.classList.contains('modal-close')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+
+function markLearned() {
+  if (!currentModalLetter) return;
+  learnedSet.add(currentModalLetter.letter);
+  try { localStorage.setItem('learned', JSON.stringify([...learnedSet])); } catch(e) {}
+  document.querySelectorAll('.alpha-card').forEach(card => {
+    if (card.querySelector('.alpha-letter') && card.querySelector('.alpha-letter').textContent === currentModalLetter.letter) {
+      card.classList.add('learned');
+    }
+  });
+  document.getElementById('m-learn-btn').textContent = '✅ Apprise !';
+  document.getElementById('m-learn-btn').style.opacity = '0.5';
+  updateProgress();
+}
+
+// ─── QUIZ ───
+function setMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  nextQ();
+}
+
+const all = alphabet;
+
+function shuffle(a) { return a.sort(() => Math.random() - 0.5); }
+
+function nextQ() {
+  const q = all[Math.floor(Math.random() * all.length)];
+  const fb = document.getElementById('q-feedback');
+  fb.textContent = ''; fb.className = 'q-feedback';
+  document.getElementById('q-next').classList.remove('show');
+
+  let prompt, display, hint, choices, correct;
+
+  if (currentMode === 'type') {
+    prompt = 'Cette lettre est-elle lunaire ou solaire ?';
+    display = q.letter;
+    hint = `Exemple avec ال : ${q.example} → ${q.exTr}`;
+    correct = q.type === 'moon' ? '🌙 Lunaire — al-' : '☀️ Solaire — le ل se double';
+    const wrong = q.type === 'moon' ? '☀️ Solaire — le ل se double' : '🌙 Lunaire — al-';
+    choices = shuffle([correct, wrong]);
+    document.getElementById('q-display').className = 'q-display letter-mode';
+
+  } else if (currentMode === 'translit') {
+    prompt = 'Quelle est la bonne prononciation de ce mot ?';
+    display = q.example;
+    hint = `= ${q.exFr}`;
+    correct = q.exTr;
+    const others = shuffle(all.filter(x => x.letter !== q.letter)).slice(0, 3).map(x => x.exTr);
+    choices = shuffle([correct, ...others.slice(0, 1)]);
+    document.getElementById('q-display').className = 'q-display word-mode';
+
+  } else {
+    prompt = 'Quelle lettre correspond à cette translittération ?';
+    display = q.iso;
+    hint = `Son : ${q.translit}`;
+    correct = q.letter;
+    const others = shuffle(all.filter(x => x.letter !== q.letter)).slice(0, 3).map(x => x.letter);
+    choices = shuffle([correct, ...others]);
+    document.getElementById('q-display').className = 'q-display letter-mode';
+  }
+
+  document.getElementById('q-prompt').textContent = prompt;
+  document.getElementById('q-display').textContent = display;
+  document.getElementById('q-hint').textContent = hint;
+
+  const container = document.getElementById('q-choices');
+  container.innerHTML = '';
+  choices.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.className = 'q-btn';
+    btn.textContent = ch;
+    btn.onclick = () => checkQ(ch, correct, q);
+    container.appendChild(btn);
+  });
+}
+
+function checkQ(chosen, correct, q) {
+  qTotal++;
+  document.querySelectorAll('.q-btn').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === correct) b.classList.add('right');
+    else b.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('q-feedback');
+  if (chosen === correct) {
+    qCorrect++;
+    fb.textContent = `✅ Bravo ! ${q.letter} (${q.iso}) est ${q.type === 'moon' ? 'lunaire' : 'solaire'} → ${q.exTr}`;
+    fb.className = 'q-feedback right';
+  } else {
+    qWrong++;
+    fb.textContent = `❌ La bonne réponse était : ${correct}`;
+    fb.className = 'q-feedback wrong';
+  }
+
+  document.getElementById('q-correct').textContent = qCorrect;
+  document.getElementById('q-wrong').textContent = qWrong;
+  document.getElementById('q-total').textContent = qTotal;
+  const pct = qTotal > 0 ? Math.round(qCorrect / qTotal * 100) : 0;
+  document.getElementById('q-pct').textContent = pct + '%';
+  document.getElementById('q-next').classList.add('show');
+  updateProgress();
+}
+
+// ─── PROGRESS ───
+function updateProgress() {
+  const alphaCount = learnedSet.size;
+  const alphaPct = Math.round(alphaCount / 28 * 100);
+  document.getElementById('prog-alpha').style.width = alphaPct + '%';
+  document.getElementById('prog-alpha-num').textContent = alphaCount;
+
+  document.getElementById('prog-quiz').style.width = Math.min(qCorrect * 2, 100) + '%';
+  document.getElementById('prog-quiz-num').textContent = qCorrect;
+
+  const acc = qTotal > 0 ? Math.round(qCorrect / qTotal * 100) : 0;
+  document.getElementById('prog-acc').style.width = acc + '%';
+  document.getElementById('prog-acc-num').textContent = acc;
+}
+
+// ─── INIT ───
+buildAlpha();
+buildLS();
+updateProgress();
+</script>
+</body>
+</html>
